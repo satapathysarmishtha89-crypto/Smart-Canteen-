@@ -13,8 +13,8 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 if GEMINI_API_KEY:
     genai.configure(api_key=GEMINI_API_KEY)
 
-import models
-from database import engine, get_db
+from . import models
+from .database import engine, get_db
 
 # Create the database tables
 models.Base.metadata.create_all(bind=engine)
