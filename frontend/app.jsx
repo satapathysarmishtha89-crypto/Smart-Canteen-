@@ -66,6 +66,8 @@ function App() {
                 {page === 'cart' && <Cart cart={cart} setCart={setCart} setPage={setPage} />}
                 {page === 'order' && <Order />}
             </div>
+            {/* AI Chatbot */}
+            <Chatbot />
         </div>
     );
 }
@@ -280,6 +282,68 @@ function Order() {
                 ))}
             </div>
             <p className="text-muted">Status updates dynamically from the Python API!</p>
+        </div>
+    );
+}
+
+function Chatbot() {
+    const [isOpen, setIsOpen] = useState(false);
+    const [messages, setMessages] = useState([{ text: "Hi! I'm your Smart Canteen AI. How can I help you?", isBot: true }]);
+    const [input, setInput] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const sendMessage = async (e) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+        const userMsg = input.trim();
+        setMessages(prev => [...prev, { text: userMsg, isBot: false }]);
+        setInput('');
+        setLoading(true);
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: userMsg })
+            });
+            const data = await res.json();
+            setMessages(prev => [...prev, { text: data.response, isBot: true }]);
+        } catch (err) {
+            setMessages(prev => [...prev, { text: "Error connecting to AI.", isBot: true }]);
+        }
+        setLoading(false);
+    };
+
+    return (
+        <div className="position-fixed bottom-0 end-0 p-3" style={{ zIndex: 1050 }}>
+            {isOpen ? (
+                <div className="card shadow-lg border-0" style={{ width: '350px', height: '450px', display: 'flex', flexDirection: 'column' }}>
+                    <div className="card-header premium-btn text-white d-flex justify-content-between align-items-center border-0">
+                        <span className="fw-bold"><i className="fa-solid fa-robot me-2"></i>AI Assistant</span>
+                        <button className="btn btn-sm btn-link text-white p-0 m-0" onClick={() => setIsOpen(false)}><i className="fa-solid fa-xmark fs-5"></i></button>
+                    </div>
+                    <div className="card-body overflow-auto p-3 flex-grow-1 bg-light" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                        {messages.map((msg, idx) => (
+                            <div key={idx} className={`d-flex ${msg.isBot ? 'justify-content-start' : 'justify-content-end'}`}>
+                                <div className={`p-2 rounded-3 shadow-sm ${msg.isBot ? 'bg-white border' : 'bg-primary text-white'}`} style={{ maxWidth: '85%' }}>
+                                    {msg.text}
+                                </div>
+                            </div>
+                        ))}
+                        {loading && <div className="text-muted small"><i className="fa-solid fa-circle-notch fa-spin me-2"></i>AI is typing...</div>}
+                    </div>
+                    <div className="card-footer p-2 bg-white border-0">
+                        <form onSubmit={sendMessage} className="d-flex gap-2">
+                            <input type="text" className="form-control form-control-sm" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask something..." disabled={loading} />
+                            <button type="submit" className="btn btn-primary btn-sm premium-btn" disabled={loading}><i className="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            ) : (
+                <button className="btn btn-primary btn-lg rounded-circle shadow-lg premium-btn pulse-anim d-flex align-items-center justify-content-center" style={{ width: '60px', height: '60px' }} onClick={() => setIsOpen(true)}>
+                    <i className="fa-solid fa-message fs-4"></i>
+                </button>
+            )}
         </div>
     );
 }

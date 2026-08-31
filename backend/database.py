@@ -2,7 +2,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///./canteen.db"
+import os
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+SQLALCHEMY_DATABASE_URL = f"sqlite:///{os.path.join(BASE_DIR, 'canteen.db')}"
 # If you were using PostgreSQL, the URL would look like this:
 # SQLALCHEMY_DATABASE_URL = "postgresql://user:password@postgresserver/db"
 

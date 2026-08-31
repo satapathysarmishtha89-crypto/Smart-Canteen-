@@ -3,6 +3,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 from typing import List
+import os
+from dotenv import load_dotenv
+import google.generativeai as genai
+from pydantic import BaseModel
+
+load_dotenv()
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if GEMINI_API_KEY:
+    genai.configure(api_key=GEMINI_API_KEY)
 
 import models
 from database import engine, get_db
@@ -86,12 +95,28 @@ def submit_feedback(feedback: models.FeedbackCreate, db: Session = Depends(get_d
     db.refresh(db_feedback)
     return db_feedback
 
+class ChatRequest(BaseModel):
+    message: str
+
+@app.post("/api/chat")
+def chat_with_ai(request: ChatRequest):
+    if not GEMINI_API_KEY:
+        return {"response": "AI is currently sleeping. Please add your GEMINI_API_KEY to the .env file."}
+    
+    try:
+        model = genai.GenerativeModel('gemini-1.5-flash')
+        system_prompt = "You are a helpful, friendly AI assistant for the Smart Canteen. You help customers with their food orders, recommend dishes, and provide a great experience. Keep your answers short, appetizing, and conversational. The menu includes items like Gourmet Double Burger, Wood-Fired Margherita Pizza, and Fresh Fruit Salad in INR currency."
+        response = model.generate_content(f"{system_prompt}\n\nCustomer: {request.message}\nAssistant:")
+        return {"response": response.text.strip()}
+    except Exception as e:
+        return {"response": f"Sorry, I had a little hiccup thinking about that! ({str(e)})"}
+
 @app.get("/api/health")
 def health_check():
     return {"status": "ok", "service": "Smart Canteen API"}
 
 # Mount frontend
 import os
-frontend_path = os.path.join(os.path.dirname(__file__), '..', 'frontend')
+frontend_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'frontend')
 app.mount("/", StaticFiles(directory=frontend_path, html=True), name="frontend")
 
