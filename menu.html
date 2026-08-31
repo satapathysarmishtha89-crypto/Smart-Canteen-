@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Smart Canteen</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body class="bg-soft">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg premium-navbar fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-gradient" href="index.html">
+                <i class="fa-solid fa-utensils me-2"></i>Smart Canteen
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="menu.html">Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="order.html">Track Order</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="feedback.html">Feedback</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3 nav-actions">
+                    <button class="btn theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark Mode">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <a href="cart.html" class="btn btn-cart position-relative">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="cartBadgeCount">
+                            0
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-5 pb-4 mt-5">
+        <div class="container mt-5 text-center fade-in-up">
+            <h1 class="display-5 fw-bold mb-3">Our <span class="text-gradient">Menu</span></h1>
+            <p class="lead text-muted">Discover our fresh, premium quality meals and beverages.</p>
+        </div>
+    </section>
+
+    <!-- Filters and Search -->
+    <section class="pb-4">
+        <div class="container fade-in-up delay-1">
+            <div class="row align-items-center justify-content-between g-3">
+                <div class="col-md-7">
+                    <div class="d-flex gap-2 flex-wrap" id="categoryFilters">
+                        <button class="btn premium-btn-outline-sm active" data-filter="all">All Items</button>
+                        <button class="btn premium-btn-outline-sm" data-filter="burger"><i class="fa-solid fa-burger me-1"></i> Burgers</button>
+                        <button class="btn premium-btn-outline-sm" data-filter="pizza"><i class="fa-solid fa-pizza-slice me-1"></i> Pizzas</button>
+                        <button class="btn premium-btn-outline-sm" data-filter="drink"><i class="fa-solid fa-martini-glass-citrus me-1"></i> Drinks</button>
+                        <button class="btn premium-btn-outline-sm" data-filter="salad"><i class="fa-solid fa-leaf me-1"></i> Salads</button>
+                    </div>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0"><i class="fa-solid fa-search text-muted"></i></span>
+                        <input type="text" class="form-control border-start-0 ps-0" id="searchInput" placeholder="Search for food...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Items Grid -->
+    <section class="pb-5 mb-5">
+        <div class="container">
+            <div class="row g-4" id="menuContainer">
+                <!-- Items dynamically rendered by script.js -->
+            </div>
+            
+            <div id="noResults" class="text-center py-5 d-none">
+                <i class="fa-solid fa-plate-wheat text-muted fs-1 mb-3"></i>
+                <h4 class="fw-bold">No items found</h4>
+                <p class="text-muted">Try adjusting your search or category filter.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5 text-center text-md-start">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-4">
+                    <a class="navbar-brand fw-bold text-gradient fs-3" href="index.html">
+                        <i class="fa-solid fa-utensils me-2"></i>Smart Canteen
+                    </a>
+                    <p class="text-muted mt-3 mb-0">Premium food, fast delivery, modern experience. Built for students and staff.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="menu.html" class="text-muted text-decoration-none">Our Menu</a></li>
+                        <li><a href="order.html" class="text-muted text-decoration-none">Track Order</a></li>
+                        <li><a href="feedback.html" class="text-muted text-decoration-none">Give Feedback</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <div class="d-flex justify-content-md-end justify-content-center gap-3 social-links">
+                        <a href="#" class="btn btn-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="btn btn-icon"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="btn btn-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4 border-secondary opacity-25">
+            <p class="text-muted text-center mb-0 small">&copy; 2026 Smart Canteen. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification (Hidden by default) -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3 z-index-toast">
+        <div id="cartToast" class="toast premium-toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header border-0 pb-0">
+                <i class="fa-solid fa-circle-check text-success me-2 fs-5"></i>
+                <strong class="me-auto fs-6">Success</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body fw-medium text-muted">
+                Item added to your cart!
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
